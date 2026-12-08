@@ -57,7 +57,7 @@ export default function ChooseYourPath() {
                 <img
                   src={social.imgSrc}
                   alt={social.label}
-                  className="w-10 h-10 shrink-0 rounded-lg object-cover border border-white/10 shadow-sm transition-all duration-300 group-hover:border-white/40"
+                  className="w-7 h-7 shrink-0 object-contain"
                 />
                 <span className="text-[11px] font-medium text-gray-400 group-hover:text-white uppercase tracking-wider">{social.label}</span>
               </a>

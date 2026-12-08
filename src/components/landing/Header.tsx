@@ -93,7 +93,7 @@ export default function Header() {
     <>
       {/* --- NAVBAR PRINCIPAL --- */}
       <header
-        className={`${isVisaLandingPage ? "absolute" : "fixed"} top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 font-sans ${!isVisaLandingPage && (isScrolled || activeMenu) ? "bg-black/90 backdrop-blur-md border-b border-white/10" : "bg-transparent border-b border-transparent"
+        className={`${isVisaLandingPage ? "absolute" : "fixed"} top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 font-sans ${!isVisaLandingPage && (isScrolled || activeMenu) ? "bg-white/90 backdrop-blur-md border-b border-black/10" : "bg-transparent border-b border-transparent"
           }`}
         onMouseLeave={handleMouseLeave}
       >
@@ -105,7 +105,7 @@ export default function Header() {
               <div className="relative w-8 h-8 overflow-hidden rounded-full bg-black shadow-[0_0_20px_rgba(255,255,255,0.08)] transition-transform duration-300 group-hover:scale-110">
                 <img src="/icons/mijines-logo.webp" alt="MIJINES" className="w-full h-full object-cover object-center" />
               </div>
-              <span className="text-lg font-semibold tracking-tighter text-white group-hover:text-white transition-colors">MIJINES</span>
+              <span className="text-lg font-semibold tracking-tighter text-black group-hover:text-black transition-colors">MIJINES</span>
             </Link>
 
             {/* DESKTOP NAV - Ocultar en landings de visa */}
@@ -121,8 +121,8 @@ export default function Header() {
                       href={item.href || "#"}
                       {...(item.href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className={`
-                        px-3 py-1.5 text-[12px] xl:text-[13px] font-semibold tracking-tight transition-all duration-300 flex items-center gap-1.5 rounded-full hover:bg-white/5
-                        ${activeMenu === item.label ? "text-white bg-white/5" : "text-white/80 hover:text-white"}
+                        px-3 py-1.5 text-[12px] xl:text-[13px] font-semibold tracking-tight transition-all duration-300 flex items-center gap-1.5 rounded-full hover:bg-black/5
+                        ${activeMenu === item.label ? "text-black bg-black/5" : "text-black hover:text-black"}
 
                       `}
                     >
@@ -133,9 +133,14 @@ export default function Header() {
                     </Link>
                   </div>
                 ))}
+              </nav>
+            )}
+          </div>
 
-                {/* Redes sociales */}
-                <div className="flex items-center gap-2 ml-3 pl-4 border-l border-white/15">
+          {/* GRUPO DERECHA: ACCIONES */}
+          <div className="hidden lg:flex items-center gap-3 z-50">
+            {!isVisaLandingPage && (
+                <div className="flex items-center gap-3.5 mr-2">
                   {DEFAULT_SOCIAL_LINKS.map((social) => (
                     <a
                       key={social.network}
@@ -146,24 +151,20 @@ export default function Header() {
                       onClick={() => sendMetaEvent('Lead', { source: 'Header Social Icon', network: social.label })}
                       className="transition-transform duration-300 hover:scale-110"
                     >
-                      <img src={social.imgSrc} alt={social.label} className="w-6 h-6 rounded-md object-cover" />
+                      <img src={social.imgSrc} alt={social.label} className="w-5 h-5 object-contain brightness-0" />
                     </a>
                   ))}
                 </div>
-              </nav>
             )}
-          </div>
 
-          {/* GRUPO DERECHA: ACCIONES */}
-          <div className="hidden lg:flex items-center gap-3 z-50">
             <Link href={STORE_URL}>
-              <Button className="bg-transparent text-white border border-white/60 hover:bg-white/10 hover:border-white rounded-full h-9 w-32 px-0 font-semibold text-xs transition-all duration-300 hover:scale-105">
+              <Button className="bg-transparent text-black border border-black/60 hover:bg-black/5 hover:border-black rounded-full h-9 w-32 px-0 font-semibold text-xs transition-all duration-300 hover:scale-105">
                 Tienda
               </Button>
             </Link>
 
             <Link href={LOGIN_URL}>
-              <Button className="bg-white text-black hover:bg-white/90 rounded-full h-9 w-32 px-0 font-semibold text-xs transition-all duration-300 hover:scale-105 shadow-md">
+              <Button className="bg-white text-black border border-black/60 hover:bg-white/90 rounded-full h-9 w-32 px-0 font-semibold text-xs transition-all duration-300 hover:scale-105 shadow-md">
                 Ingresar
               </Button>
             </Link>
@@ -173,17 +174,17 @@ export default function Header() {
           {!isVisaLandingPage && (
             <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 z-50">
               <Link href={STORE_URL} className="shrink-0">
-                <Button className="bg-transparent text-white border border-white/60 hover:bg-white/10 rounded-full h-8 w-[4.5rem] sm:w-24 px-0 font-semibold text-xs transition-all duration-300 active:scale-95">
+                <Button className="bg-transparent text-black border border-black/60 hover:bg-black/5 rounded-full h-8 w-[4.5rem] sm:w-24 px-0 font-semibold text-xs transition-all duration-300 active:scale-95">
                   Tienda
                 </Button>
               </Link>
               <Link href={LOGIN_URL} className="shrink-0">
-                <Button className="bg-white text-black hover:bg-white/90 rounded-full h-8 w-[4.5rem] sm:w-24 px-0 font-semibold text-xs transition-all duration-300 active:scale-95 shadow-md">
+                <Button className="bg-white text-black border border-black/60 hover:bg-white/90 rounded-full h-8 w-[4.5rem] sm:w-24 px-0 font-semibold text-xs transition-all duration-300 active:scale-95 shadow-md">
                   Ingresar
                 </Button>
               </Link>
               <button
-                className="text-white p-1.5 sm:p-2 hover:bg-white/10 rounded-full transition-colors"
+                className="text-black p-1.5 sm:p-2 hover:bg-black/5 rounded-full transition-colors"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Abrir menú de navegación"
               >
@@ -421,7 +422,7 @@ export default function Header() {
                         onClick={() => sendMetaEvent('Lead', { source: 'Mobile Menu Social Icon', network: social.label })}
                         className="flex flex-col items-center gap-1.5 p-3 bg-white/5 rounded-2xl active:scale-95 transition-transform"
                       >
-                        <img src={social.imgSrc} alt={social.label} className="w-10 h-10 rounded-xl object-cover" />
+                        <img src={social.imgSrc} alt={social.label} className="w-8 h-8 object-contain" />
                         <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider">{social.label}</span>
                       </a>
                     ))}

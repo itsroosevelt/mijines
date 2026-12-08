@@ -139,7 +139,7 @@ const Footer = () => {
                   onClick={() => sendMetaEvent('Lead', { source: 'Footer Social Icon', network: social.label })}
                   className="hover:opacity-80 transition-opacity"
                 >
-                  <Image src={social.imgSrc} alt={social.label} width={32} height={32} style={{ height: 'auto' }} className="rounded-md" />
+                  <Image src={social.imgSrc} alt={social.label} width={32} height={32} style={{ height: 'auto' }} />
                 </a>
               ))}
             </div>

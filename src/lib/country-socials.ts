@@ -12,12 +12,12 @@ export const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/LgTp9ENXaaYEmcCC8O
 
 // X, YouTube y TikTok aún no tienen cuenta propia: por ahora llevan al grupo de WhatsApp.
 export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
-  { network: "facebook", label: "Facebook", imgSrc: "/assets/f.jpg", href: "https://www.facebook.com/profile.php?id=100066382284647" },
-  { network: "instagram", label: "Instagram", imgSrc: "/assets/i.jpg", href: "https://www.instagram.com/mijinesenutah" },
-  { network: "whatsapp", label: "WhatsApp", imgSrc: "/assets/w.jpg", href: WHATSAPP_GROUP_LINK },
-  { network: "x", label: "X", imgSrc: "/assets/x.jpg", href: WHATSAPP_GROUP_LINK },
-  { network: "youtube", label: "YouTube", imgSrc: "/assets/y.jpg", href: WHATSAPP_GROUP_LINK },
-  { network: "tiktok", label: "TikTok", imgSrc: "/assets/t.jpg", href: WHATSAPP_GROUP_LINK },
+  { network: "facebook", label: "Facebook", imgSrc: "/assets/social/facebook.svg", href: "https://www.facebook.com/profile.php?id=100066382284647" },
+  { network: "instagram", label: "Instagram", imgSrc: "/assets/social/instagram.svg", href: "https://www.instagram.com/mijinesenutah" },
+  { network: "whatsapp", label: "WhatsApp", imgSrc: "/assets/social/whatsapp.svg", href: WHATSAPP_GROUP_LINK },
+  { network: "x", label: "X", imgSrc: "/assets/social/x.svg", href: WHATSAPP_GROUP_LINK },
+  { network: "youtube", label: "YouTube", imgSrc: "/assets/social/youtube.svg", href: WHATSAPP_GROUP_LINK },
+  { network: "tiktok", label: "TikTok", imgSrc: "/assets/social/tiktok.svg", href: WHATSAPP_GROUP_LINK },
 ];
 
 /**
