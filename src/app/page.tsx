@@ -63,7 +63,7 @@ export default function Home() {
                   src="/assets/gran-colombia/ecuador.webp"
                   alt="Ecuador"
                   loading="lazy"
-                  className="w-72 h-72 sm:w-80 sm:h-80 md:w-[28rem] md:h-[28rem] lg:w-[26rem] lg:h-[26rem] xl:w-[30rem] xl:h-[30rem] rounded-full object-cover shadow-[0_0_60px_rgba(255,255,255,0.08)]"
+                  className="w-72 h-72 sm:w-80 sm:h-80 md:w-[28rem] md:h-[28rem] lg:w-[26rem] lg:h-[26rem] xl:w-[30rem] xl:h-[30rem] rounded-full object-cover [clip-path:circle(48.5%)]"
                 />
               </div>
             </div>
